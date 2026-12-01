@@ -160,7 +160,7 @@ def update_service_metadata(schema_dir, redfish_obj, proxies):
             if status != 200:
                 logger.critical("Could not access {}; HTTP status: {}".format(schema_uri, status))
             else:
-                with open(filename, "w") as f:
+                with open(filename, "w", encoding="utf-8") as f:
                     f.write(response.text)
         except Exception as err:
             logger.critical("Could not access or unpack {}; {}".format(schema_uri, err))
