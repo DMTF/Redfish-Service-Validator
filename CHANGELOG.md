@@ -1,5 +1,8 @@
 # Change Log
 
+## [3.2.0] - 2026-12-07
+- Added explicit UTF-8 encoding when opening schema files
+
 ## [3.1.8] - 2026-09-18
 - Added fallback to remove control characters from string values when generating the XLSX report
 
