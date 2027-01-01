@@ -739,6 +739,7 @@ def validate_value(
         or (type(value) is bool and "Boolean" not in allowed_types)
         or (type(value) is int and "Integer" not in allowed_types)
         or (type(value) is float and "Number" not in allowed_types)
+        or isinstance(value, (dict, list))
     ):
         return (
             "FAIL",
