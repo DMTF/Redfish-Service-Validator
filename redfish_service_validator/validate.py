@@ -739,6 +739,7 @@ def validate_value(
         or (type(value) is bool and "Boolean" not in allowed_types)
         or (type(value) is int and "Integer" not in allowed_types)
         or (type(value) is float and "Number" not in allowed_types)
+        or isinstance(value, (dict, list))
     ):
         return (
             "FAIL",
@@ -809,7 +810,7 @@ def validate_value(
         elif durable_name_format == "FC_WWN":
             value_pattern = r"^([0-9A-Fa-f]{2}[:-]){7}([0-9A-Fa-f]{2})$"
         elif durable_name_format == "UUID":
-            value_pattern = r"([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})"
+            value_pattern = r"^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
         elif durable_name_format == "EUI":
             value_pattern = r"^([0-9A-Fa-f]{2}[:-]){7}([0-9A-Fa-f]{2})$"
         elif durable_name_format == "NGUID":
